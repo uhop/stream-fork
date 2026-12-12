@@ -15,6 +15,7 @@
     "test:bun": "tape6-bun --flags FO",
     "test:deno": "tape6-deno --flags FO",
     "test:browser": "tape6-playwright --server-url http://localhost:55555 --start-server --flags FO",
+    "browser:install": "npx playwright install chromium",
     "ts-check": "tsc --noEmit",
     "js-check": "tsc --project tsconfig.check.json",
     "ts-test": "tape6 --flags FO 'tests/**/test-*.*ts'",
@@ -73,8 +74,8 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@types/node": "^26.1.2",
-    "prettier": "^3.9.6",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.2",
     "tape-six": "^1.18.1",
     "tape-six-playwright": "^1.2.2",
     "typescript": "^7.0.2"

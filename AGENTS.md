@@ -22,6 +22,7 @@ npm install
 - **Test (Bun):** `npm run test:bun`
 - **Test (Deno):** `npm run test:deno`
 - **Test (browser via Playwright):** `npm run test:browser`
+- **Install the browser it needs:** `npm run browser:install` (once per machine). Nothing downloads at install time: `.npmrc` sets `ignore-scripts=true`, which blocks `tape-six-playwright`'s postinstall on every npm version. Do not swap it for `package.json`'s `allowScripts` — that field needs npm 11.16+, so the npm 10.9 that Node 22 bundles ignores it silently and the postinstall runs anyway.
 - **Test (single file):** `node tests/<node|web>/test-<name>.js`
 - **TypeScript check:** `npm run ts-check`
 - **JavaScript check (tsc --checkJs):** `npm run js-check`
