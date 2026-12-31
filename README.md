@@ -9,7 +9,7 @@
 - **`route`** — single-target dispatch: per-chunk picker selects one output.
 - **`filter`** — subset broadcast: per-output predicates decide who receives.
 
-Available in two flavors that share the same options surface: **Node Streams** (the default `stream-fork` entry) and **Web Streams** (`stream-fork/web`). Zero runtime dependencies. Part of the `stream-chain` / `stream-json` family.
+Available in two flavors that share the same options surface: **Node Streams** (the default `stream-fork` entry) and **Web Streams** (`stream-fork/web`). Zero runtime dependencies. Part of the [stream-chain](https://www.npmjs.com/package/stream-chain) and [stream-json](https://www.npmjs.com/package/stream-json) family.
 
 ## Installation
 
