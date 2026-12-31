@@ -13,6 +13,7 @@ const makeWebStreamPusher = stream => {
     return {
       push: () => Promise.resolve(storedError),
       end: () => Promise.resolve(storedError),
+      abort: () => Promise.resolve(),
       isDead: () => true,
       stream
     };
@@ -54,9 +55,17 @@ const makeWebStreamPusher = stream => {
     }
   };
 
+  const abort = async reason => {
+    try {
+      await writer.abort(reason);
+    } catch {
+      /* A failed cleanup must not prevent aborting the remaining outputs. */
+    }
+  };
+
   const isDead = () => dead;
 
-  return {push, end, isDead, stream};
+  return {push, end, abort, isDead, stream};
 };
 
 export default makeWebStreamPusher;

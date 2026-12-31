@@ -46,15 +46,7 @@ const filter = (outputs, options) => {
         }
       },
       async abort(reason) {
-        await Promise.all(
-          pushers.map(async p => {
-            try {
-              await p.stream.abort(reason);
-            } catch {
-              /* ignored */
-            }
-          })
-        );
+        await Promise.all(pushers.map(p => p.abort(reason)));
       }
     },
     opts.queuingStrategy

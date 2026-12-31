@@ -30,15 +30,7 @@ const fork = (outputs, options) => {
         }
       },
       async abort(reason) {
-        await Promise.all(
-          pushers.map(async p => {
-            try {
-              await p.stream.abort(reason);
-            } catch {
-              /* ignored — already-aborted streams are fine */
-            }
-          })
-        );
+        await Promise.all(pushers.map(p => p.abort(reason)));
       }
     },
     opts.queuingStrategy
