@@ -42,6 +42,9 @@ declare namespace makeWebStreamPusher {
      */
     end(): Promise<Error | null>;
 
+    /** Abort through the owned writer, waiting for cleanup and swallowing its errors. */
+    abort(reason?: unknown): Promise<void>;
+
     /**
      * `true` once any error has been observed via a write/close rejection,
      * the writer's `closed` promise rejecting, or a sync throw from
